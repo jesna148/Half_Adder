@@ -1,0 +1,464 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Half Adder Simulator</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f1fb;
+    color: #302641;
+    min-height: 100vh;
+}
+
+header {
+    background: linear-gradient(135deg, #48266b, #8053a5);
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+header h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+header p {
+    font-size: 14px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.top-grid,
+.bottom-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin-bottom: 22px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.card h2 {
+    color: #59377b;
+    font-size: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.input-controls {
+    display: flex;
+    justify-content: center;
+    gap: 55px;
+    margin: 25px 0;
+}
+
+.input-item {
+    text-align: center;
+}
+
+.input-item h3 {
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+.input-btn {
+    width: 75px;
+    height: 75px;
+    border: none;
+    border-radius: 12px;
+    background: #e6dcf2;
+    color: #48266b;
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.input-btn.active {
+    background: #8053a5;
+    color: white;
+}
+
+.hint {
+    text-align: center;
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 18px;
+}
+
+.reset-btn {
+    display: block;
+    margin: auto;
+    padding: 10px 20px;
+    background: #59377b;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.reset-btn:hover {
+    background: #48266b;
+}
+
+.result-subtitle {
+    text-align: center;
+    color: #777;
+    margin-bottom: 18px;
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.result-box {
+    background: #f2edf8;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.result-box h3 {
+    color: #59377b;
+    margin-bottom: 10px;
+}
+
+.result-value {
+    font-size: 32px;
+    font-weight: bold;
+    color: #48266b;
+}
+
+.calculation {
+    text-align: center;
+    margin-top: 22px;
+    padding: 12px;
+    background: #f8f5fb;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 12px 8px;
+}
+
+th {
+    background: #59377b;
+    color: white;
+}
+
+.active-row {
+    background: #e6dcf2;
+    font-weight: bold;
+    outline: 2px solid #8053a5;
+}
+
+.data-description {
+    text-align: center;
+    color: #777;
+    margin-bottom: 20px;
+}
+
+.array {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    margin: 20px 0;
+}
+
+.array-item {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #e6dcf2;
+    border: 2px solid #8053a5;
+    border-radius: 8px;
+    color: #48266b;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.array-label {
+    text-align: center;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+.array-note {
+    text-align: center;
+    background: #f8f5fb;
+    padding: 13px;
+    border-radius: 8px;
+    margin-top: 18px;
+}
+
+footer {
+    background: #48266b;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    margin-top: 30px;
+    font-size: 14px;
+}
+
+@media (max-width: 700px) {
+    .top-grid,
+    .bottom-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 0 12px;
+    }
+}
+
+@media (max-width: 380px) {
+    .input-controls {
+        gap: 30px;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>HALF ADDER SIMULATOR</h1>
+    <p>Interactive Digital Logic & Data Structure Visualization</p>
+</header>
+
+<main class="container">
+
+    <div class="top-grid">
+
+        <section class="card input-card">
+            <h2>Binary Input Selection</h2>
+
+            <div class="input-controls">
+
+                <div class="input-item">
+                    <h3>INPUT A</h3>
+                    <button id="inputA"
+                        class="input-btn"
+                        onclick="toggleInput(0)">
+                        0
+                    </button>
+                </div>
+
+                <div class="input-item">
+                    <h3>INPUT B</h3>
+                    <button id="inputB"
+                        class="input-btn"
+                        onclick="toggleInput(1)">
+                        0
+                    </button>
+                </div>
+
+            </div>
+
+            <p class="hint">
+                Click the buttons to switch between 0 and 1.
+            </p>
+
+            <button class="reset-btn" onclick="resetAll()">
+                ↻ Reset Inputs
+            </button>
+        </section>
+
+        <section class="card result-card">
+            <h2>Calculation Results</h2>
+            <p class="result-subtitle">Half Adder Output</p>
+
+            <div class="result-grid">
+                <div class="result-box">
+                    <h3>SUM</h3>
+                    <div id="sum" class="result-value">0</div>
+                </div>
+
+                <div class="result-box">
+                    <h3>CARRY</h3>
+                    <div id="carry" class="result-value">0</div>
+                </div>
+            </div>
+
+            <div class="calculation">
+                Binary Addition:
+                <span id="calculation">0 + 0</span>
+            </div>
+        </section>
+
+    </div>
+
+    <div class="bottom-grid">
+
+        <section class="card">
+            <h2>Half Adder Truth Table</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Input A</th>
+                        <th>Input B</th>
+                        <th>Sum</th>
+                        <th>Carry</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr id="row00">
+                        <td>0</td><td>0</td><td>0</td><td>0</td>
+                    </tr>
+
+                    <tr id="row01">
+                        <td>0</td><td>1</td><td>1</td><td>0</td>
+                    </tr>
+
+                    <tr id="row10">
+                        <td>1</td><td>0</td><td>1</td><td>0</td>
+                    </tr>
+
+                    <tr id="row11">
+                        <td>1</td><td>1</td><td>0</td><td>1</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="card data-card">
+            <h2>Data Structure Representation</h2>
+
+            <p class="data-description">
+                Input values stored in an array
+            </p>
+
+            <div class="array">
+                <div>
+                    <div id="arrayA" class="array-item">0</div>
+                    <p class="array-label">Index 0 (A)</p>
+                </div>
+
+                <div>
+                    <div id="arrayB" class="array-item">0</div>
+                    <p class="array-label">Index 1 (B)</p>
+                </div>
+            </div>
+
+            <div class="array-note">
+                Current Input Array:
+                <strong id="arrayDisplay">[0, 0]</strong>
+            </div>
+        </section>
+
+    </div>
+
+</main>
+
+<script>
+
+let inputValues = [0, 0];
+
+function toggleInput(index) {
+
+    inputValues[index] =
+        inputValues[index] === 0 ? 1 : 0;
+
+    updateDisplay();
+}
+function updateDisplay() {
+
+    const A = inputValues[0];
+    const B = inputValues[1];
+
+    const sum = A ^ B;
+    const carry = A & B;
+
+    document.getElementById('inputA').innerText = A;
+    document.getElementById('inputB').innerText = B;
+
+    document.getElementById('inputA')
+        .classList.toggle('active', A === 1);
+
+    document.getElementById('inputB')
+        .classList.toggle('active', B === 1);
+
+    document.getElementById('sum').innerText = sum;
+    document.getElementById('carry').innerText = carry;
+
+    document.getElementById('calculation').innerText =
+        A + ' + ' + B;
+
+    document.getElementById('arrayA').innerText =
+        inputValues[0];
+
+    document.getElementById('arrayB').innerText =
+        inputValues[1];
+
+    document.getElementById('arrayDisplay').innerText =
+        JSON.stringify(inputValues);
+
+    highlightRow();
+}
+function highlightRow() {
+
+    document.querySelectorAll('tbody tr').forEach(row => {
+        row.classList.remove('active-row');
+    });
+
+    const selectedRow =
+        document.getElementById(
+            'row' + inputValues[0] + inputValues[1]
+        );
+
+    selectedRow.classList.add('active-row');
+}
+function resetAll() {
+
+    inputValues[0] = 0;
+    inputValues[1] = 0;
+
+    updateDisplay();
+}
+updateDisplay();
+
+</script>
+
+</body>
+</html>
